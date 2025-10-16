@@ -135,5 +135,5 @@ This project is licensed under the MIT License — you’re free to use and modi
 
 ### 1️⃣ Clone the Repository
 ```bash
-git clone https://github.com/your-username/social-media-automation.git
+git clone https://github.com/MAITREED03/social_media_automation.git
 cd social-media-automation
