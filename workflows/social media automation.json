@@ -1,0 +1,252 @@
+{
+  "name": "social media automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        -32
+      ],
+      "id": "e5b5c353-10f1-4294-bed6-69ceca9cf628",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "task": "MDg5NDYyMzM1MTk1Njc2NDU3Mzc6MDow",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleTasks",
+      "typeVersion": 1,
+      "position": [
+        32,
+        -32
+      ],
+      "id": "a02280c5-0e66-4aac-979f-276c4070b6f3",
+      "name": "Get many tasks",
+      "credentials": {
+        "googleTasksOAuth2Api": {
+          "id": "LN6Qq7dBrBtYcA9s",
+          "name": "Google Tasks account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1CVqBCo7LJiRRWrskOQJDx85HGjoGZ5nBD9oxPA1BulI",
+          "mode": "list",
+          "cachedResultName": "content ideas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CVqBCo7LJiRRWrskOQJDx85HGjoGZ5nBD9oxPA1BulI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1CVqBCo7LJiRRWrskOQJDx85HGjoGZ5nBD9oxPA1BulI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Topic": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Topic', ``, 'string') }}",
+            "Reference": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Reference', ``, 'string') }}",
+            "Post": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Post', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reference",
+              "displayName": "Reference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Post",
+              "displayName": "Post",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        816,
+        224
+      ],
+      "id": "0ae70950-e126-4d5b-b773-741033500cde",
+      "name": "Append row in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "C9nd31KEcevON4Nd",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a helpful assistant who helps to generate the LinkedIn posts for the user.\n\nyou will be given the content, which will have 3 post ideas and a reference as below: {{ $json. message.content }}\n\nMake sure that you update the same on the Google Sheet tool provided to you, which has 3 columns\n\nTopic  Reference  Post\n\n\nThe post should be concise with a good hook and hashtags in the bottom. ",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        592,
+        -32
+      ],
+      "id": "9a7a2d90-5bcd-4da0-89b6-a7422a0ea40c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Hi, can you please generate the 3 LinkedIn post ideas? Based on the research below. \n\n{{ $json.notes }}\n\nEnsure that you also provide the reference for what exactly is needed to write the post.\n\noutput 3 ideas like below.\n\n<Topic1>\n<research1>\n\n<Topic2>\n<research2>\n\n<Topic3>\n<research3>\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        240,
+        -32
+      ],
+      "id": "c9b4f6a2-b1ad-4785-900c-d430cfe2d1c4",
+      "name": "Generate topic/ideas",
+      "credentials": {
+        "openAiApi": {
+          "id": "v8nblwDQ8qyjVZmn",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        176
+      ],
+      "id": "f89dd361-28aa-4e33-90d5-60765a23632d",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "v8nblwDQ8qyjVZmn",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get many tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many tasks": {
+      "main": [
+        [
+          {
+            "node": "Generate topic/ideas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate topic/ideas": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "94919be6-4322-4e9c-af9b-2874a302839d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e1a9fbd3c88e303f9c800b187c773cfb318ef54c707ff4985a382de3f76f01c4"
+  },
+  "id": "aKlAZiFN3QkJ2Aya",
+  "tags": []
+}
